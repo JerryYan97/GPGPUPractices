@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.5)
+set(MY_APP_NAME "FindDevice")
+project(FindDevice VERSION 0.1 LANGUAGES CXX)
+include_directories("$ENV{OCL_SDK_PATH}/Include")
+link_directories("$ENV{OCL_SDK_PATH}/lib")
+add_definitions(-DSOURCE_PATH=\"${CMAKE_CURRENT_SOURCE_DIR}\")
+add_executable(${MY_APP_NAME} "main.cpp")
+target_link_libraries(${MY_APP_NAME} OpenCL)
